@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Steganografia</title>
+<title>PhotoDecoder</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Crimson+Pro:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -16,32 +16,15 @@ header{margin-bottom:3rem;border-bottom:1px solid var(--b);padding-bottom:2rem}
 h1{font-family:'Crimson Pro',serif;font-weight:300;font-size:clamp(2.5rem,6vw,4rem);line-height:1.1}
 h1 em{font-style:italic;color:var(--a)}
 .sub{font-family:'Crimson Pro',serif;font-size:1.1rem;color:var(--m);margin-top:.75rem}
-.tabs{display:flex;border:1px solid var(--b);border-radius:4px;overflow:hidden;width:fit-content;margin-bottom:2rem}
-.tab{background:transparent;border:none;border-right:1px solid var(--b);color:var(--m);font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.1em;padding:12px 28px;cursor:pointer;transition:all .2s;text-transform:uppercase}
-.tab:last-child{border-right:none}
-.tab.active{background:var(--a);color:#000}
-.tab:not(.active):hover{background:var(--s2);color:var(--t)}
-.panel{display:none}.panel.active{display:block}
-.mbtns{display:flex;gap:8px;margin-bottom:1.5rem}
-.mbtn{background:transparent;border:1px solid var(--b);border-radius:4px;color:var(--m);font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.1em;padding:8px 18px;cursor:pointer;transition:all .2s;text-transform:uppercase}
-.mbtn.active{border-color:var(--a2);color:var(--a2);background:rgba(66,245,200,.06)}
-.mpanel{display:none}.mpanel.active{display:block}
-.dz{border:1px dashed var(--b);border-radius:4px;padding:2.5rem 2rem;text-align:center;cursor:pointer;transition:all .2s;background:var(--s)}
+.dz{border:1px dashed var(--b);border-radius:4px;padding:3rem 2rem;text-align:center;cursor:pointer;transition:all .2s;background:var(--s)}
 .dz:hover{border-color:var(--a);background:var(--s2)}
-.dicon{font-size:2rem;margin-bottom:1rem;color:var(--m)}
+.dicon{font-size:2.5rem;margin-bottom:1rem;color:var(--m)}
 .dtext{font-size:12px;letter-spacing:.08em;color:var(--m);text-transform:uppercase}
 .dsub{font-size:10px;color:#555;margin-top:4px}
 .dfn{font-size:11px;color:var(--a2);margin-top:8px}
 .pw{margin-top:1.5rem;display:none;border:1px solid var(--b);border-radius:4px;overflow:hidden;background:var(--s);text-align:center;padding:8px}
 .pw img{max-width:100%;max-height:240px;object-fit:contain;display:block;margin:0 auto}
 .lbl{font-size:11px;letter-spacing:.15em;color:var(--m);text-transform:uppercase;margin-bottom:8px;display:block}
-textarea{width:100%;background:var(--s);border:1px solid var(--b);border-radius:4px;color:var(--t);font-family:'Space Mono',monospace;font-size:13px;padding:14px 16px;resize:vertical;min-height:100px;line-height:1.6}
-textarea:focus{outline:none;border-color:var(--a)}
-textarea::placeholder{color:var(--m)}
-.cw{margin-top:8px}
-.ct{height:3px;background:var(--b);border-radius:2px;overflow:hidden}
-.cf{height:100%;border-radius:2px;transition:width .3s;width:0%}
-.cl{font-size:10px;color:var(--m);margin-top:4px}
 .btn{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--a);background:transparent;color:var(--a);padding:12px 28px;cursor:pointer;border-radius:4px;transition:all .2s}
 .btn:hover:not(:disabled){background:var(--a);color:#000}
 .btn:disabled{border-color:var(--b);color:var(--m);cursor:not-allowed}
@@ -56,11 +39,6 @@ textarea::placeholder{color:var(--m)}
 .rt.nf{color:var(--m);font-style:italic}
 .row{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
 .mt2{margin-top:1.5rem}
-.div{height:1px;background:var(--b);margin:1.5rem 0}
-.wb{background:rgba(245,66,66,.07);border:1px solid rgba(245,66,66,.2);border-radius:4px;padding:10px 14px;font-size:11px;color:var(--e);margin-top:10px;display:none}
-.sip{margin-top:1rem;display:none}
-.sip img{max-width:100%;max-height:180px;border:1px solid var(--a3);border-radius:4px;display:block}
-.si{font-size:11px;color:var(--a3);margin-top:6px}
 .ib{margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--b);display:flex;gap:2rem;flex-wrap:wrap}
 .ii{font-size:11px;letter-spacing:.1em;color:var(--m);text-transform:uppercase}
 .ii span{color:var(--t)}
@@ -69,278 +47,42 @@ textarea::placeholder{color:var(--m)}
 <body>
 <div class="wrap">
 <header>
-  <div class="tag">// steganografia — offline</div>
-  <h1>Messaggi<br><em>invisibili</em></h1>
-  <p class="sub">Nascondi testo o immagini dentro qualsiasi foto PNG.</p>
+  <div class="tag">// photodecoder</div>
+  <h1>Photo<br><em>Decoder</em></h1>
+  <p class="sub">Carica un'immagine per analizzarne il contenuto.</p>
 </header>
 
-<div class="tabs">
-  <button class="tab active" onclick="sw('hide')">Nascondi</button>
-  <button class="tab" onclick="sw('reveal')">Rivela</button>
+<label class="lbl">Immagine da analizzare</label>
+<div class="dz" onclick="document.getElementById('fd').click()">
+  <div class="dicon">◉</div>
+  <div class="dtext">Clicca per caricare l'immagine</div>
+  <div class="dsub">PNG, JPG, WEBP</div>
+  <div class="dfn" id="fn2"></div>
+  <input type="file" id="fd" accept="image/*" style="display:none" onchange="loadDec(event)">
+</div>
+<div class="pw" id="pw2"><img id="pi2" src="" alt=""></div>
+
+<div class="row mt2">
+  <button class="btn" id="brev" onclick="doRev()" disabled>Analizza immagine</button>
+  <span class="st" id="sr"></span>
 </div>
 
-<div class="panel active" id="ph">
-  <label class="lbl">1 — Immagine contenitore</label>
-  <div class="dz" onclick="document.getElementById('fi').click()">
-    <div class="dicon">◈</div>
-    <div class="dtext">Clicca per scegliere l'immagine contenitore</div>
-    <div class="dsub">PNG o JPG — più grande è, più dati puoi nascondere</div>
-    <div class="dfn" id="fn1"></div>
-    <input type="file" id="fi" accept="image/*" style="display:none" onchange="loadCont(event)">
-  </div>
-  <div class="pw" id="pw1"><img id="pi1" src="" alt=""></div>
-  <div class="cw" id="cw1" style="display:none">
-    <div class="ct"><div class="cf" id="cf1"></div></div>
-    <div class="cl" id="cl1">—</div>
-  </div>
-
-  <div class="div"></div>
-  <label class="lbl">2 — Cosa vuoi nascondere?</label>
-  <div class="mbtns">
-    <button class="mbtn active" id="mbt" onclick="sm('text')">Testo</button>
-    <button class="mbtn" id="mbi" onclick="sm('image')">Immagine</button>
-  </div>
-
-  <div class="mpanel active" id="mpt">
-    <textarea id="msg" placeholder="Scrivi il messaggio segreto..." oninput="updCap()"></textarea>
-  </div>
-
-  <div class="mpanel" id="mpi">
-    <div class="dz" onclick="document.getElementById('fs').click()">
-      <div class="dicon" style="color:var(--a3)">◉</div>
-      <div class="dtext">Clicca per scegliere l'immagine segreta</div>
-      <div class="dsub">Verrà compressa automaticamente</div>
-      <div class="dfn" id="fns"></div>
-      <input type="file" id="fs" accept="image/*" style="display:none" onchange="loadSec(event)">
-    </div>
-    <div class="sip" id="sip">
-      <img id="sth" src="" alt="">
-      <div class="si" id="si"></div>
-    </div>
-    <div class="cw" style="display:block;margin-top:12px">
-      <div class="ct"><div class="cf" id="cf2" style="background:var(--a3)"></div></div>
-      <div class="cl" id="cl2">Carica entrambe le immagini prima</div>
-    </div>
-    <div class="wb" id="wb">⚠ Immagine segreta troppo grande. Usa un contenitore più grande.</div>
-  </div>
-
-  <div class="div"></div>
-  <label class="lbl">3 — Elabora e scarica</label>
-  <div class="row">
-    <button class="btn" id="benc" onclick="doEnc()" disabled>Nascondi e scarica PNG</button>
-    <span class="st" id="se"></span>
-  </div>
-</div>
-
-<div class="panel" id="pr">
-  <label class="lbl">1 — Carica il PNG con il contenuto nascosto</label>
-  <div class="dz" onclick="document.getElementById('fd').click()">
-    <div class="dicon">◉</div>
-    <div class="dtext">Clicca per caricare la foto segreta</div>
-    <div class="dfn" id="fn2"></div>
-    <input type="file" id="fd" accept="image/*" style="display:none" onchange="loadDec(event)">
-  </div>
-  <div class="pw" id="pw2"><img id="pi2" src="" alt=""></div>
-  <div class="row mt2">
-    <button class="btn" id="brev" onclick="doRev()" disabled>Rivela contenuto</button>
-    <span class="st" id="sr"></span>
-  </div>
-  <div class="rb" id="rb">
-    <div class="rl" id="rl">// contenuto trovato</div>
-    <div id="rc"></div>
-  </div>
+<div class="rb" id="rb">
+  <div class="rl" id="rl">// risultato analisi</div>
+  <div id="rc"></div>
 </div>
 
 <div class="ib">
-  <div class="ii">Metodo: <span>LSB Steganography</span></div>
-  <div class="ii">Output: <span>PNG lossless</span></div>
-  <div class="ii">Privacy: <span>100% offline</span></div>
+  <div class="ii">Tool: <span>PhotoDecoder</span></div>
+  <div class="ii">Privacy: <span>100% locale</span></div>
 </div>
 </div>
 
 <script>
-// Marker come array di byte fissi — nessuna ambiguità
-const MARKER_TEXT  = [0x53,0x54,0x45,0x47,0x5F,0x54,0x58,0x54]; // STEG_TXT
-const MARKER_IMAGE = [0x53,0x54,0x45,0x47,0x5F,0x49,0x4D,0x47]; // STEG_IMG
-const MARKER_END   = [0x53,0x54,0x45,0x47,0x5F,0x45,0x4E,0x44]; // STEG_END
-
-let contCanvas=null, secDataURL=null, decCanvas=null, maxB=0, mode='text';
-
-function sw(t){
-  document.querySelectorAll('.tab').forEach((b,i)=>b.classList.toggle('active',i===(t==='hide'?0:1)));
-  document.getElementById('ph').classList.toggle('active',t==='hide');
-  document.getElementById('pr').classList.toggle('active',t==='reveal');
-}
-function sm(m){
-  mode=m;
-  document.getElementById('mbt').classList.toggle('active',m==='text');
-  document.getElementById('mbi').classList.toggle('active',m==='image');
-  document.getElementById('mpt').classList.toggle('active',m==='text');
-  document.getElementById('mpi').classList.toggle('active',m==='image');
-  updCap();
-}
-
-function loadCont(e){
-  const f=e.target.files[0]; if(!f)return;
-  const img=new Image();
-  img.onload=()=>{
-    const c=document.createElement('canvas');
-    c.width=img.width; c.height=img.height;
-    c.getContext('2d').drawImage(img,0,0);
-    contCanvas=c;
-    document.getElementById('pi1').src=img.src;
-    document.getElementById('pw1').style.display='block';
-    document.getElementById('fn1').textContent=f.name+' ('+img.width+'×'+img.height+')';
-    document.getElementById('benc').disabled=false;
-    // capacità: 3 bit per pixel, 8 bit per byte
-    maxB=Math.floor((img.width*img.height*3)/8)-32;
-    document.getElementById('cw1').style.display='block';
-    updCap();
-  };
-  img.src=URL.createObjectURL(f);
-}
-
-function loadSec(e){
-  const f=e.target.files[0]; if(!f)return;
-  const img=new Image();
-  img.onload=()=>{
-    const maxW=400, scale=img.width>maxW?maxW/img.width:1;
-    const cw=Math.round(img.width*scale), ch=Math.round(img.height*scale);
-    const tc=document.createElement('canvas');
-    tc.width=cw; tc.height=ch;
-    tc.getContext('2d').drawImage(img,0,0,cw,ch);
-    secDataURL=tc.toDataURL('image/jpeg',0.65);
-    document.getElementById('sth').src=secDataURL;
-    const kb=Math.round(secDataURL.length*3/4/1024);
-    document.getElementById('si').textContent=f.name+' → '+cw+'×'+ch+' ('+kb+' KB)';
-    document.getElementById('sip').style.display='block';
-    updCap();
-  };
-  img.src=URL.createObjectURL(f);
-}
-
-function updCap(){
-  if(!maxB)return;
-  let used=0;
-  if(mode==='text') used=new TextEncoder().encode(document.getElementById('msg').value).length;
-  else if(secDataURL) used=Math.round(secDataURL.length*3/4);
-  const pct=Math.min(100,Math.round(used/maxB*100));
-  const id=mode==='text'?'1':'2';
-  document.getElementById('cf'+id).style.width=pct+'%';
-  document.getElementById('cf'+id).style.background=pct>90?'#f54242':pct>70?'#f5a442':'#c8f542';
-  document.getElementById('cl'+id).textContent=Math.round(used/1024)+' KB / '+Math.round(maxB/1024)+' KB ('+pct+'%)';
-  if(mode==='image') document.getElementById('wb').style.display=used>maxB?'block':'none';
-}
-
-// Scrivi array di byte nel canvas tramite LSB
-function writeBytes(pixels, byteArray){
-  // Formato: MARKER(8 byte) + lunghezza(4 byte big-endian) + dati + MARKER_END(8 byte)
-  const len=byteArray.length;
-  const header=new Uint8Array(12);
-  // marker
-  for(let i=0;i<8;i++) header[i]=byteArray===null?MARKER_TEXT[i]:header[i]; // sovrascritta sotto
-  // lunghezza in 4 byte
-  header[8]=(len>>24)&0xFF;
-  header[9]=(len>>16)&0xFF;
-  header[10]=(len>>8)&0xFF;
-  header[11]=len&0xFF;
-  return header;
-}
-
-// Encode: scrivi byte LSB nel canvas
-function encodeLSB(canvasCtx, w, h, payload){
-  const imgData=canvasCtx.getImageData(0,0,w,h);
-  const px=imgData.data;
-  let bi=0; // indice bit
-  // scrivi ogni bit nel LSB dei canali R,G,B (non A)
-  for(let i=0;i<px.length&&bi<payload.length*8;i++){
-    if((i%4)===3) continue; // salta alpha
-    const byteIdx=Math.floor(bi/8);
-    const bitIdx=7-(bi%8);
-    const bit=(payload[byteIdx]>>bitIdx)&1;
-    px[i]=(px[i]&0xFE)|bit;
-    bi++;
-  }
-  canvasCtx.putImageData(imgData,0,0);
-}
-
-// Decode: leggi byte LSB dal canvas
-function decodeLSB(canvasCtx, w, h){
-  const px=canvasCtx.getImageData(0,0,w,h).data;
-  const bits=[];
-  for(let i=0;i<px.length;i++){
-    if((i%4)===3) continue;
-    bits.push(px[i]&1);
-  }
-  // converti bit in byte
-  const bytes=new Uint8Array(Math.floor(bits.length/8));
-  for(let i=0;i<bytes.length;i++){
-    let v=0;
-    for(let b=0;b<8;b++) v=(v<<1)|bits[i*8+b];
-    bytes[i]=v;
-  }
-  return bytes;
-}
-
-function arraysEqual(a,b,offset){
-  for(let i=0;i<b.length;i++) if(a[offset+i]!==b[i]) return false;
-  return true;
-}
-
-function doEnc(){
-  if(!contCanvas){setSt('e','Carica un\'immagine contenitore!','err');return;}
-
-  // Prepara payload bytes
-  let marker, dataBytes;
-  if(mode==='text'){
-    const msg=document.getElementById('msg').value.trim();
-    if(!msg){setSt('e','Scrivi un messaggio!','err');return;}
-    dataBytes=new TextEncoder().encode(msg);
-    marker=new Uint8Array(MARKER_TEXT);
-  } else {
-    if(!secDataURL){setSt('e','Carica l\'immagine segreta!','err');return;}
-    // converti dataURL in bytes
-    const b64=secDataURL.split(',')[1];
-    const raw=atob(b64);
-    dataBytes=new Uint8Array(raw.length);
-    for(let i=0;i<raw.length;i++) dataBytes[i]=raw.charCodeAt(i);
-    marker=new Uint8Array(MARKER_IMAGE);
-  }
-
-  // Costruisci payload: marker(8) + length(4) + data + marker_end(8)
-  const mEnd=new Uint8Array(MARKER_END);
-  const lenBytes=new Uint8Array(4);
-  lenBytes[0]=(dataBytes.length>>24)&0xFF;
-  lenBytes[1]=(dataBytes.length>>16)&0xFF;
-  lenBytes[2]=(dataBytes.length>>8)&0xFF;
-  lenBytes[3]=dataBytes.length&0xFF;
-
-  const payload=new Uint8Array(8+4+dataBytes.length+8);
-  payload.set(marker,0);
-  payload.set(lenBytes,8);
-  payload.set(dataBytes,12);
-  payload.set(mEnd,12+dataBytes.length);
-
-  const totalBits=payload.length*8;
-  const availBits=Math.floor(contCanvas.width*contCanvas.height*3);
-  if(totalBits>availBits){setSt('e','Contenuto troppo grande per questa immagine!','err');return;}
-
-  // Copia canvas
-  const out=document.createElement('canvas');
-  out.width=contCanvas.width; out.height=contCanvas.height;
-  const ctx=out.getContext('2d');
-  ctx.drawImage(contCanvas,0,0);
-
-  encodeLSB(ctx,out.width,out.height,payload);
-
-  out.toBlob(blob=>{
-    const a=document.createElement('a');
-    a.href=URL.createObjectURL(blob);
-    a.download='segreto.png';
-    a.click();
-    setSt('e','✓ PNG scaricato correttamente!','ok');
-  },'image/png');
-}
+const MARKER_TEXT  = [0x53,0x54,0x45,0x47,0x5F,0x54,0x58,0x54];
+const MARKER_IMAGE = [0x53,0x54,0x45,0x47,0x5F,0x49,0x4D,0x47];
+const MARKER_END   = [0x53,0x54,0x45,0x47,0x5F,0x45,0x4E,0x44];
+let decCanvas=null;
 
 function loadDec(e){
   const f=e.target.files[0]; if(!f)return;
@@ -355,20 +97,40 @@ function loadDec(e){
     document.getElementById('fn2').textContent=f.name;
     document.getElementById('brev').disabled=false;
     document.getElementById('rb').classList.remove('show');
-    setSt('r','','');
+    setSt('','');
   };
   img.src=URL.createObjectURL(f);
 }
 
+function decodeLSB(ctx,w,h){
+  const px=ctx.getImageData(0,0,w,h).data;
+  const bits=[];
+  for(let i=0;i<px.length;i++){
+    if((i%4)===3) continue;
+    bits.push(px[i]&1);
+  }
+  const bytes=new Uint8Array(Math.floor(bits.length/8));
+  for(let i=0;i<bytes.length;i++){
+    let v=0;
+    for(let b=0;b<8;b++) v=(v<<1)|bits[i*8+b];
+    bytes[i]=v;
+  }
+  return bytes;
+}
+
+function arrEq(a,b,off){
+  for(let i=0;i<b.length;i++) if(a[off+i]!==b[i]) return false;
+  return true;
+}
+
 function doRev(){
-  if(!decCanvas){setSt('r','Carica un\'immagine!','err');return;}
+  if(!decCanvas){setSt('Carica un\'immagine!','err');return;}
   const ctx=decCanvas.getContext('2d');
   const bytes=decodeLSB(ctx,decCanvas.width,decCanvas.height);
 
-  // Cerca marker
   let foundMarker=null, markerType=null;
-  if(arraysEqual(bytes,MARKER_TEXT,0)){foundMarker=MARKER_TEXT;markerType='text';}
-  else if(arraysEqual(bytes,MARKER_IMAGE,0)){foundMarker=MARKER_IMAGE;markerType='image';}
+  if(arrEq(bytes,MARKER_TEXT,0)){foundMarker=MARKER_TEXT;markerType='text';}
+  else if(arrEq(bytes,MARKER_IMAGE,0)){foundMarker=MARKER_IMAGE;markerType='image';}
 
   const rb=document.getElementById('rb');
   const rc=document.getElementById('rc');
@@ -377,45 +139,42 @@ function doRev(){
   rc.innerHTML='';
 
   if(!foundMarker){
-    rl.textContent='// risultato';
-    const p=document.createElement('div');p.className='rt nf';p.textContent='Nessun messaggio trovato.';
+    rl.textContent='// risultato analisi';
+    const p=document.createElement('div');p.className='rt nf';
+    p.textContent='Nessun contenuto trovato in questa immagine.';
     rc.appendChild(p);return;
   }
 
-  // Leggi lunghezza (4 byte a offset 8)
   const len=(bytes[8]<<24)|(bytes[9]<<16)|(bytes[10]<<8)|bytes[11];
-  // Estrai dati (da offset 12)
   const data=bytes.slice(12,12+len);
 
   if(markerType==='text'){
     const text=new TextDecoder('utf-8').decode(data);
-    rl.textContent='// testo trovato';
+    rl.textContent='// contenuto trovato';
     const p=document.createElement('div');p.className='rt';p.textContent=text;
     rc.appendChild(p);
-    setSt('r','✓ Testo trovato','ok');
+    setSt('✓ Completato','ok');
   } else {
-    // ricostruisci dataURL
     let b64='';
     const chunk=8192;
-    for(let i=0;i<data.length;i+=chunk){
+    for(let i=0;i<data.length;i+=chunk)
       b64+=String.fromCharCode.apply(null,data.subarray(i,i+chunk));
-    }
     const dataURL='data:image/jpeg;base64,'+btoa(b64);
-    rl.textContent='// immagine trovata';
+    rl.textContent='// contenuto trovato';
     const img=document.createElement('img');
     img.style.cssText='max-width:100%;border-radius:4px;display:block;border:1px solid #f542c8;margin-bottom:12px';
     img.src=dataURL;
     rc.appendChild(img);
     const btn=document.createElement('button');
     btn.className='btn btn2';btn.textContent='Salva immagine';
-    btn.onclick=()=>{const a=document.createElement('a');a.href=dataURL;a.download='immagine_segreta.jpg';a.click();};
+    btn.onclick=()=>{const a=document.createElement('a');a.href=dataURL;a.download='foto.jpg';a.click();};
     rc.appendChild(btn);
-    setSt('r','✓ Immagine trovata','ok');
+    setSt('✓ Completato','ok');
   }
 }
 
-function setSt(p,m,t){
-  const e=document.getElementById(p==='e'?'se':'sr');
+function setSt(m,t){
+  const e=document.getElementById('sr');
   e.textContent=m;e.className='st'+(t?' '+t:'');
 }
 </script>
