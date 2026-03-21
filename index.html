@@ -7,44 +7,117 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Crimson+Pro:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#0a0a0a;--s:#111;--s2:#1a1a1a;--b:#2a2a2a;--a:#c8f542;--a2:#42f5c8;--a3:#f542c8;--t:#f0f0f0;--m:#666;--e:#f54242}
-body{background:var(--bg);color:var(--t);font-family:'Space Mono',monospace;min-height:100vh}
-body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(200,245,66,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(200,245,66,.03) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0}
+body{margin:0;padding:0;font-family:'Space Mono',monospace}
+
+/* WARNING PAGE */
+#warning{
+  background:#1a0000;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  overflow:hidden;
+}
+#warning::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  background:repeating-linear-gradient(45deg,rgba(200,0,0,0.05) 0px,rgba(200,0,0,0.05) 1px,transparent 1px,transparent 40px);
+  animation:pulse 3s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:0.5}50%{opacity:1}}
+.warn-box{
+  position:relative;z-index:1;
+  max-width:580px;width:90%;
+  text-align:center;padding:3rem 2rem;
+  border:2px solid #cc0000;border-radius:8px;
+  background:rgba(20,0,0,0.95);color:#f0f0f0;
+}
+.warn-icon{font-size:4rem;margin-bottom:1rem;animation:blink 1.5s step-end infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.2}}
+.warn-tag{font-size:11px;letter-spacing:.3em;color:#cc0000;text-transform:uppercase;margin-bottom:1rem}
+.warn-h1{font-family:'Crimson Pro',serif;font-weight:300;font-size:clamp(2rem,5vw,3rem);color:#ff4444;margin-bottom:1.5rem;line-height:1.2}
+.warn-div{height:1px;background:#cc0000;opacity:.4;margin:1.5rem 0}
+.warn-terms{font-size:11px;color:#888;line-height:2;text-align:left;margin-bottom:2rem}
+.warn-terms strong{color:#ff4444}
+.btn-yes{
+  font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.15em;text-transform:uppercase;
+  border:2px solid #cc0000;background:transparent;color:#ff4444;
+  padding:16px 40px;cursor:pointer;border-radius:4px;transition:all .2s;
+  display:block;width:100%;margin-bottom:12px;
+}
+.btn-yes:hover{background:#cc0000;color:#fff}
+.btn-no{
+  font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+  border:1px solid #333;background:transparent;color:#444;
+  padding:12px 40px;cursor:pointer;border-radius:4px;transition:all .2s;
+  display:block;width:100%;
+}
+.btn-no:hover{background:#1a1a1a;color:#777}
+.warn-footer{margin-top:1.5rem;font-size:10px;color:#333;letter-spacing:.08em}
+
+/* MAIN SITE */
+#main{display:none;background:#0a0a0a;color:#f0f0f0;min-height:100vh}
+#main::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(200,245,66,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(200,245,66,.03) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0}
 .wrap{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:3rem 2rem}
-header{margin-bottom:3rem;border-bottom:1px solid var(--b);padding-bottom:2rem}
-.tag{font-size:11px;letter-spacing:.2em;color:var(--a);text-transform:uppercase;margin-bottom:1rem}
+header{margin-bottom:3rem;border-bottom:1px solid #2a2a2a;padding-bottom:2rem}
+.tag{font-size:11px;letter-spacing:.2em;color:#c8f542;text-transform:uppercase;margin-bottom:1rem}
 h1{font-family:'Crimson Pro',serif;font-weight:300;font-size:clamp(2.5rem,6vw,4rem);line-height:1.1}
-h1 em{font-style:italic;color:var(--a)}
-.sub{font-family:'Crimson Pro',serif;font-size:1.1rem;color:var(--m);margin-top:.75rem}
-.dz{border:1px dashed var(--b);border-radius:4px;padding:3rem 2rem;text-align:center;cursor:pointer;transition:all .2s;background:var(--s)}
-.dz:hover{border-color:var(--a);background:var(--s2)}
-.dicon{font-size:2.5rem;margin-bottom:1rem;color:var(--m)}
-.dtext{font-size:12px;letter-spacing:.08em;color:var(--m);text-transform:uppercase}
-.dsub{font-size:10px;color:#555;margin-top:4px}
-.dfn{font-size:11px;color:var(--a2);margin-top:8px}
-.pw{margin-top:1.5rem;display:none;border:1px solid var(--b);border-radius:4px;overflow:hidden;background:var(--s);text-align:center;padding:8px}
+h1 em{font-style:italic;color:#c8f542}
+.sub{font-family:'Crimson Pro',serif;font-size:1.1rem;color:#666;margin-top:.75rem}
+.lbl{font-size:11px;letter-spacing:.15em;color:#666;text-transform:uppercase;margin-bottom:8px;display:block}
+.dz{border:1px dashed #2a2a2a;border-radius:4px;padding:2.5rem 2rem;text-align:center;cursor:pointer;transition:all .2s;background:#111}
+.dz:hover{border-color:#c8f542;background:#1a1a1a}
+.dicon{font-size:2rem;margin-bottom:1rem;color:#666}
+.dtext{font-size:12px;letter-spacing:.08em;color:#666;text-transform:uppercase}
+.dsub{font-size:10px;color:#444;margin-top:4px}
+.dfn{font-size:11px;color:#42f5c8;margin-top:8px}
+.pw{margin-top:1.5rem;display:none;border:1px solid #2a2a2a;border-radius:4px;overflow:hidden;background:#111;text-align:center;padding:8px}
 .pw img{max-width:100%;max-height:240px;object-fit:contain;display:block;margin:0 auto}
-.lbl{font-size:11px;letter-spacing:.15em;color:var(--m);text-transform:uppercase;margin-bottom:8px;display:block}
-.btn{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--a);background:transparent;color:var(--a);padding:12px 28px;cursor:pointer;border-radius:4px;transition:all .2s}
-.btn:hover:not(:disabled){background:var(--a);color:#000}
-.btn:disabled{border-color:var(--b);color:var(--m);cursor:not-allowed}
-.btn2{border-color:var(--a2);color:var(--a2)}
-.btn2:hover:not(:disabled){background:var(--a2)!important;color:#000!important}
-.st{font-size:11px;letter-spacing:.1em;color:var(--m);text-transform:uppercase}
-.st.ok{color:var(--a)}.st.err{color:var(--e)}
-.rb{margin-top:1.5rem;background:var(--s);border:1px solid var(--b);border-radius:4px;padding:1.5rem;display:none}
+.btn{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;border:1px solid #c8f542;background:transparent;color:#c8f542;padding:12px 28px;cursor:pointer;border-radius:4px;transition:all .2s}
+.btn:hover:not(:disabled){background:#c8f542;color:#000}
+.btn:disabled{border-color:#2a2a2a;color:#666;cursor:not-allowed}
+.btn2{border-color:#42f5c8;color:#42f5c8}
+.btn2:hover:not(:disabled){background:#42f5c8!important;color:#000!important}
+.st{font-size:11px;letter-spacing:.1em;color:#666;text-transform:uppercase}
+.st.ok{color:#c8f542}.st.err{color:#f54242}
+.rb{margin-top:1.5rem;background:#111;border:1px solid #2a2a2a;border-radius:4px;padding:1.5rem;display:none}
 .rb.show{display:block}
-.rl{font-size:11px;letter-spacing:.15em;color:var(--m);text-transform:uppercase;margin-bottom:12px}
-.rt{font-family:'Crimson Pro',serif;font-size:1.3rem;font-weight:300;color:var(--a2);line-height:1.6;word-break:break-word}
-.rt.nf{color:var(--m);font-style:italic}
+.rl{font-size:11px;letter-spacing:.15em;color:#666;text-transform:uppercase;margin-bottom:12px}
+.rt{font-family:'Crimson Pro',serif;font-size:1.3rem;font-weight:300;color:#42f5c8;line-height:1.6;word-break:break-word}
+.rt.nf{color:#666;font-style:italic}
 .row{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
 .mt2{margin-top:1.5rem}
-.ib{margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--b);display:flex;gap:2rem;flex-wrap:wrap}
-.ii{font-size:11px;letter-spacing:.1em;color:var(--m);text-transform:uppercase}
-.ii span{color:var(--t)}
+.ib{margin-top:3rem;padding-top:1.5rem;border-top:1px solid #2a2a2a;display:flex;gap:2rem;flex-wrap:wrap}
+.ii{font-size:11px;letter-spacing:.1em;color:#666;text-transform:uppercase}
+.ii span{color:#f0f0f0}
 </style>
 </head>
 <body>
+
+<!-- PAGINA AVVISO ROSSA -->
+<div id="warning">
+  <div class="warn-box">
+    <div class="warn-icon">⚠</div>
+    <div class="warn-tag">// avviso importante</div>
+    <div class="warn-h1">Accesso<br>Limitato</div>
+    <div class="warn-div"></div>
+    <div class="warn-terms">
+      Prima di accedere a <strong>PhotoDecoder</strong> devi confermare di:<br><br>
+      ✦ Avere <strong>almeno 18 anni</strong> di età<br>
+      ✦ Non utilizzare questo strumento per condividere contenuti <strong>illegali o non appropriati</strong><br>
+      ✦ Essere consapevole che l'uso improprio è <strong>vietato dalla legge</strong><br>
+      ✦ Accettare che il proprietario non è <strong>responsabile</strong> di usi impropri
+    </div>
+    <button class="btn-yes" onclick="enter()">✓ Confermo — Ho 18 anni e accetto</button>
+    <button class="btn-no" onclick="deny()">✗ Non ho 18 anni — Esci</button>
+    <div class="warn-footer">photodecoder.github.io — uso responsabile</div>
+  </div>
+</div>
+
+<!-- SITO PRINCIPALE -->
+<div id="main">
 <div class="wrap">
 <header>
   <div class="tag">// photodecoder</div>
@@ -61,35 +134,39 @@ h1 em{font-style:italic;color:var(--a)}
   <input type="file" id="fd" accept="image/*" style="display:none" onchange="loadDec(event)">
 </div>
 <div class="pw" id="pw2"><img id="pi2" src="" alt=""></div>
-
 <div class="row mt2">
   <button class="btn" id="brev" onclick="doRev()" disabled>Analizza immagine</button>
   <span class="st" id="sr"></span>
 </div>
-
 <div class="rb" id="rb">
   <div class="rl" id="rl">// risultato analisi</div>
   <div id="rc"></div>
 </div>
-
 <div class="ib">
   <div class="ii">Tool: <span>PhotoDecoder</span></div>
   <div class="ii">Privacy: <span>100% locale</span></div>
 </div>
 </div>
+</div>
 
 <script>
-const MARKER_TEXT  = [0x53,0x54,0x45,0x47,0x5F,0x54,0x58,0x54];
-const MARKER_IMAGE = [0x53,0x54,0x45,0x47,0x5F,0x49,0x4D,0x47];
-const MARKER_END   = [0x53,0x54,0x45,0x47,0x5F,0x45,0x4E,0x44];
+const MARKER_TEXT=[0x53,0x54,0x45,0x47,0x5F,0x54,0x58,0x54];
+const MARKER_IMAGE=[0x53,0x54,0x45,0x47,0x5F,0x49,0x4D,0x47];
 let decCanvas=null;
 
+function enter(){
+  document.getElementById('warning').style.display='none';
+  document.getElementById('main').style.display='block';
+}
+function deny(){
+  document.body.innerHTML='<div style="display:flex;align-items:center;justify-content:center;min-height:100vh;background:#1a0000;color:#333;font-family:monospace;font-size:13px;letter-spacing:0.1em;">ACCESSO NEGATO</div>';
+}
 function loadDec(e){
-  const f=e.target.files[0]; if(!f)return;
+  const f=e.target.files[0];if(!f)return;
   const img=new Image();
   img.onload=()=>{
     const c=document.createElement('canvas');
-    c.width=img.width; c.height=img.height;
+    c.width=img.width;c.height=img.height;
     c.getContext('2d').drawImage(img,0,0);
     decCanvas=c;
     document.getElementById('pi2').src=img.src;
@@ -101,82 +178,50 @@ function loadDec(e){
   };
   img.src=URL.createObjectURL(f);
 }
-
 function decodeLSB(ctx,w,h){
   const px=ctx.getImageData(0,0,w,h).data;
   const bits=[];
-  for(let i=0;i<px.length;i++){
-    if((i%4)===3) continue;
-    bits.push(px[i]&1);
-  }
+  for(let i=0;i<px.length;i++){if((i%4)===3)continue;bits.push(px[i]&1);}
   const bytes=new Uint8Array(Math.floor(bits.length/8));
-  for(let i=0;i<bytes.length;i++){
-    let v=0;
-    for(let b=0;b<8;b++) v=(v<<1)|bits[i*8+b];
-    bytes[i]=v;
-  }
+  for(let i=0;i<bytes.length;i++){let v=0;for(let b=0;b<8;b++)v=(v<<1)|bits[i*8+b];bytes[i]=v;}
   return bytes;
 }
-
-function arrEq(a,b,off){
-  for(let i=0;i<b.length;i++) if(a[off+i]!==b[i]) return false;
-  return true;
-}
-
+function arrEq(a,b,off){for(let i=0;i<b.length;i++)if(a[off+i]!==b[i])return false;return true;}
 function doRev(){
   if(!decCanvas){setSt('Carica un\'immagine!','err');return;}
   const ctx=decCanvas.getContext('2d');
   const bytes=decodeLSB(ctx,decCanvas.width,decCanvas.height);
-
-  let foundMarker=null, markerType=null;
+  let foundMarker=null,markerType=null;
   if(arrEq(bytes,MARKER_TEXT,0)){foundMarker=MARKER_TEXT;markerType='text';}
   else if(arrEq(bytes,MARKER_IMAGE,0)){foundMarker=MARKER_IMAGE;markerType='image';}
-
-  const rb=document.getElementById('rb');
-  const rc=document.getElementById('rc');
-  const rl=document.getElementById('rl');
-  rb.classList.add('show');
-  rc.innerHTML='';
-
+  const rb=document.getElementById('rb'),rc=document.getElementById('rc'),rl=document.getElementById('rl');
+  rb.classList.add('show');rc.innerHTML='';
   if(!foundMarker){
     rl.textContent='// risultato analisi';
-    const p=document.createElement('div');p.className='rt nf';
-    p.textContent='Nessun contenuto trovato in questa immagine.';
+    const p=document.createElement('div');p.className='rt nf';p.textContent='Nessun contenuto trovato.';
     rc.appendChild(p);return;
   }
-
   const len=(bytes[8]<<24)|(bytes[9]<<16)|(bytes[10]<<8)|bytes[11];
   const data=bytes.slice(12,12+len);
-
   if(markerType==='text'){
     const text=new TextDecoder('utf-8').decode(data);
     rl.textContent='// contenuto trovato';
     const p=document.createElement('div');p.className='rt';p.textContent=text;
-    rc.appendChild(p);
-    setSt('✓ Completato','ok');
+    rc.appendChild(p);setSt('✓ Completato','ok');
   } else {
-    let b64='';
-    const chunk=8192;
-    for(let i=0;i<data.length;i+=chunk)
-      b64+=String.fromCharCode.apply(null,data.subarray(i,i+chunk));
+    let b64='';const chunk=8192;
+    for(let i=0;i<data.length;i+=chunk)b64+=String.fromCharCode.apply(null,data.subarray(i,i+chunk));
     const dataURL='data:image/jpeg;base64,'+btoa(b64);
     rl.textContent='// contenuto trovato';
     const img=document.createElement('img');
     img.style.cssText='max-width:100%;border-radius:4px;display:block;border:1px solid #f542c8;margin-bottom:12px';
-    img.src=dataURL;
-    rc.appendChild(img);
-    const btn=document.createElement('button');
-    btn.className='btn btn2';btn.textContent='Salva immagine';
+    img.src=dataURL;rc.appendChild(img);
+    const btn=document.createElement('button');btn.className='btn btn2';btn.textContent='Salva immagine';
     btn.onclick=()=>{const a=document.createElement('a');a.href=dataURL;a.download='foto.jpg';a.click();};
-    rc.appendChild(btn);
-    setSt('✓ Completato','ok');
+    rc.appendChild(btn);setSt('✓ Completato','ok');
   }
 }
-
-function setSt(m,t){
-  const e=document.getElementById('sr');
-  e.textContent=m;e.className='st'+(t?' '+t:'');
-}
+function setSt(m,t){const e=document.getElementById('sr');e.textContent=m;e.className='st'+(t?' '+t:'');}
 </script>
 </body>
 </html>
